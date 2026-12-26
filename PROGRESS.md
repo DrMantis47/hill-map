@@ -9,3 +9,4 @@
 - [x] 7. Add stretches, filters, buttons, and popups. Default filters find 49 stretches.
 - [x] 8. Apply responsive layout. Checked phone portrait, landscape and desktop sizes in Chrome.
 - [ ] 9. Check three hills in person.
+- [ ] 10. Add Loveland CO as a second location in the app. Allow users to select between supported cities. 
