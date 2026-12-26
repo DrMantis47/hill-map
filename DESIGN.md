@@ -76,7 +76,7 @@ public/favicon.svg      the browser tab icon
 - Packages the page itself uses are dependencies. The rest, including Vite and Tailwind, are devDependencies.
 - Load files from `public` using `import.meta.env.BASE_URL`, or the published site won’t find them.
 
-* Make `favicon.svg` a simple, small drawing, and link it in the `<head>` of `index.html` with `<link rel="icon" href="%BASE_URL%favicon.svg">`.
+* Make `favicon.svg` a simple, small drawing, and link it in the `<head>` of `index.html` with `<link rel="icon" href="/favicon.svg">`. Vite adds the deployment base path to HTML asset URLs.
 
 ### Rules for Codex
 
