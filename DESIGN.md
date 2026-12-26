@@ -52,6 +52,7 @@ Codex will ask before it uses the internet. Say yes when it wants to install pac
 - Tailwind CSS does the styling, set up with its [Vite plugin](https://tailwindcss.com/docs/installation). Use its classes, with no custom CSS or inline styles.
 - Codex writes and runs the code on your PC. The code is kept in a public GitHub repo.
 - GitHub Actions publishes to GitHub Pages on every push to `main`.
+- Configure Dependabot to check npm and GitHub Actions weekly, with a two-day cooldown for version updates in both ecosystems. Security updates are not delayed by this setting.
 
 ### Files every project has
 
@@ -93,6 +94,7 @@ Codex reads `AGENTS.md` at the start of every chat. Put exactly this in it:
 - Before asking for approval, say in plain words what it is for.
 - Never commit passwords or keys. Never force-push, or delete the repo.
 - If the owner asks for a design change, update DESIGN.md too.
+- Configure Dependabot with a two-day cooldown for version updates for every package ecosystem.
 ```
 
 ### Deploy workflow
@@ -110,7 +112,7 @@ Codex does these in order, then continues with step 5 in Part 2. You check each 
 1. Rename this document’s file to `DESIGN.md` and create `AGENTS.md` and `PROGRESS.md`. Set this repo’s Git name and GitHub no-reply email. Use `gh` to create the public repo, push to `main` and set the Pages source to GitHub Actions. **Done when** you can open the repo’s link and see the files.
 2. Set up Vite, Tailwind and `.gitignore`, with a starter page that shows the project title and has its favicon. **Done when** Codex opens the page on your PC and you see the title.
 3. Add the deploy workflow. **Done when** the starter page loads at your public address, on your phone too.
-4. Add Dependabot. **Done when** the repo shows `.github/dependabot.yml`. Later, ask Codex to handle its update requests.
+4. Add Dependabot with weekly checks and a two-day cooldown for version updates. **Done when** the repo shows `.github/dependabot.yml`. Later, ask Codex to handle its update requests.
 
 Free accounts have a usage limit. If you reach it, come back later and say “Carry on with the next step.” Your files stay on your PC.
 

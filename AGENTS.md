@@ -8,3 +8,4 @@
 - Before asking for approval, say in plain words what it is for.
 - Never commit passwords or keys. Never force-push, or delete the repo.
 - If the owner asks for a design change, update DESIGN.md too.
+- Configure Dependabot with a two-day cooldown for version updates for every package ecosystem.
