@@ -7,11 +7,35 @@
     <title>Longmont hills</title>
   </head>
   <body class="m-0">
-    <main class="flex h-dvh flex-col bg-slate-100">
-      <header class="relative z-10 flex min-h-12 items-center bg-slate-950 px-4 text-white">
-        <h1 class="text-xl font-bold tracking-tight">Longmont hills</h1>
-      </header>
-      <section class="relative min-h-0 flex-1" aria-label="Longmont map">
+    <main class="flex h-dvh bg-slate-100">
+      <aside class="w-80 shrink-0 overflow-y-auto bg-slate-950 p-5 text-white">
+        <header>
+          <h1 class="text-2xl font-bold tracking-tight">Longmont hills</h1>
+          <p id="count" class="mt-1 text-sm text-slate-300" aria-live="polite">Loading stretches…</p>
+        </header>
+        <section class="mt-6">
+          <h2 class="text-lg font-semibold">Best stretches</h2>
+          <div id="best" class="mt-2 flex flex-col gap-2"></div>
+        </section>
+        <section class="mt-6 border-t border-slate-700 pt-4">
+          <h2 class="text-lg font-semibold">Filters</h2>
+          <label class="mt-3 block text-sm" for="length">Shortest stretch <output id="length-value"></output></label>
+          <input id="length" class="min-h-11 w-full accent-amber-400" type="range" min="200" max="2000" step="100" value="500" />
+          <label class="mt-2 block text-sm" for="grade">Minimum grade <output id="grade-value"></output></label>
+          <input id="grade" class="min-h-11 w-full accent-amber-400" type="range" min="2" max="8" step="0.5" value="3" />
+          <label class="flex min-h-11 items-center gap-3 text-sm"><input id="stop" type="checkbox" checked class="size-5 accent-amber-400" /> End at stops and lights</label>
+          <label class="flex min-h-11 items-center gap-3 text-sm"><input id="busy" type="checkbox" checked class="size-5 accent-amber-400" /> Hide primary and secondary roads</label>
+        </section>
+        <section class="mt-4 border-t border-slate-700 pt-4 text-sm">
+          <h2 class="font-semibold">Average grade</h2>
+          <p class="mt-2"><span class="text-yellow-300">●</span> Under 6%</p>
+          <p><span class="text-orange-400">●</span> 6% to under 10%</p>
+          <p><span class="text-red-500">●</span> 10% and up</p>
+          <p class="mt-3 text-slate-300">○ Top of stretch</p>
+        </section>
+        <p class="mt-5 text-sm text-slate-300">Shows steepness only, not whether a road is safe or legal to ride. Stop signs in OpenStreetMap may be incomplete. Check in person.</p>
+      </aside>
+      <section class="relative min-h-0 min-w-0 flex-1" aria-label="Longmont map">
         <div id="map" class="absolute inset-0"></div>
         <div class="absolute top-3 right-3 z-[1000] flex rounded-lg bg-white p-1 shadow-md" role="group" aria-label="Map background">
           <button type="button" data-basemap="street" aria-pressed="true" class="min-h-11 rounded-md px-3 text-sm font-semibold text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white">Street</button>

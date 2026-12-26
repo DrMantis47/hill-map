@@ -6,6 +6,6 @@
 - [x] 4. Add Dependabot with weekly checks and a two-day version update cooldown.
 - [x] 5. Add the map and backgrounds.
 - [x] 6. Build road data.
-- [ ] 7. Add stretches, filters, buttons, and popups.
+- [x] 7. Add stretches, filters, buttons, and popups. Default filters find 49 stretches.
 - [ ] 8. Apply responsive layout.
 - [ ] 9. Check three hills in person.
