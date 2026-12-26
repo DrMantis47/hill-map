@@ -2,7 +2,7 @@
 
 - [x] 1. Create project repository and enable GitHub Pages.
 - [x] 2. Set up Vite, Tailwind, and starter page.
-- [ ] 3. Add deployment workflow.
+- [x] 3. Add deployment workflow.
 - [ ] 4. Add Dependabot.
 - [ ] 5. Add the map and backgrounds.
 - [ ] 6. Build road data.
