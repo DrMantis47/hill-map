@@ -6,11 +6,18 @@
     <link rel="icon" href="/favicon.svg" />
     <title>Longmont hills</title>
   </head>
-  <body>
-    <main class="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-950 px-6 text-center text-white">
-      <img src="/favicon.svg" alt="" class="h-16 w-16" />
-      <h1 class="text-4xl font-bold tracking-tight md:text-6xl">Longmont hills</h1>
-      <p class="text-lg text-slate-300">A longboarding hill map for Longmont, Colorado.</p>
+  <body class="m-0">
+    <main class="flex h-dvh flex-col bg-slate-100">
+      <header class="relative z-10 flex min-h-12 items-center bg-slate-950 px-4 text-white">
+        <h1 class="text-xl font-bold tracking-tight">Longmont hills</h1>
+      </header>
+      <section class="relative min-h-0 flex-1" aria-label="Longmont map">
+        <div id="map" class="absolute inset-0"></div>
+        <div class="absolute top-3 right-3 z-[1000] flex rounded-lg bg-white p-1 shadow-md" role="group" aria-label="Map background">
+          <button type="button" data-basemap="street" aria-pressed="true" class="min-h-11 rounded-md px-3 text-sm font-semibold text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white">Street</button>
+          <button type="button" data-basemap="satellite" aria-pressed="false" class="min-h-11 rounded-md px-3 text-sm font-semibold text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white">Satellite</button>
+        </div>
+      </section>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
