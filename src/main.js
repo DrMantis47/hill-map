@@ -1,15 +1,16 @@
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 import L from 'leaflet';
-import town from '../town.config.js';
+import { towns } from '../town.config.js';
 import { createBasemaps } from './basemaps.js';
 import { findStretches } from './runs.js';
 
+let townId = 'longmont';
 const map = L.map('map', {
   zoomSnap: 1,
   zoomDelta: 1,
   preferCanvas: true,
-}).setView(town.center, town.zoom);
+}).setView(towns[townId].center, towns[townId].zoom);
 map.attributionControl.addAttribution('<a href="https://www.usgs.gov/">USGS</a> elevation');
 
 const basemaps = createBasemaps();
@@ -119,25 +120,57 @@ function render(features) {
   }
 }
 
-async function loadRoads() {
-  const response = await fetch(`${import.meta.env.BASE_URL}roads.geojson`);
-  if (!response.ok) throw new Error('Road data could not be loaded.');
-  const { features } = await response.json();
-  L.geoJSON({ type: 'FeatureCollection', features }, {
-    interactive: false,
-    style: { color: '#64748b', weight: 1.5, opacity: 0.38 },
-  }).addTo(roadLayer);
-  render(features);
-  let frame;
-  for (const id of ['length', 'grade', 'stop', 'busy']) {
-    byId(id).addEventListener('input', () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => render(features));
-    });
+const cache = new Map();
+let features = [];
+let request = 0;
+let frame;
+const townSelect = byId('town');
+for (const [id, town] of Object.entries(towns)) {
+  townSelect.add(new Option(town.name, id));
+}
+townSelect.value = townId;
+
+async function loadTown(id) {
+  const currentRequest = ++request;
+  townId = id;
+  const town = towns[id];
+  byId('title').textContent = `${town.name} hills`;
+  document.title = `${town.name} hills`;
+  byId('map-section').setAttribute('aria-label', `${town.name} map`);
+  byId('count').textContent = 'Loading stretches…';
+  features = [];
+  roadLayer.clearLayers();
+  stretchLayer.clearLayers();
+  byId('best').replaceChildren();
+  setFiltersOpen(false);
+  map.setView(town.center, town.zoom, { animate: false });
+  try {
+    if (!cache.has(id)) {
+      const response = await fetch(`${import.meta.env.BASE_URL}${town.data}`);
+      if (!response.ok) throw new Error('Road data could not be loaded.');
+      const data = await response.json();
+      if (!Array.isArray(data.features)) throw new Error('Invalid road data.');
+      cache.set(id, data.features);
+    }
+    if (currentRequest !== request) return;
+    features = cache.get(id);
+    L.geoJSON({ type: 'FeatureCollection', features }, {
+      interactive: false,
+      style: { color: '#64748b', weight: 1.5, opacity: 0.38 },
+    }).addTo(roadLayer);
+    render(features);
+  } catch (error) {
+    if (currentRequest !== request) return;
+    byId('count').textContent = 'Road data could not be loaded. Try selecting the city again.';
+    console.error(error);
   }
 }
 
-loadRoads().catch((error) => {
-  byId('count').textContent = 'Road data could not be loaded. Please refresh.';
-  console.error(error);
-});
+townSelect.addEventListener('change', () => loadTown(townSelect.value));
+for (const id of ['length', 'grade', 'stop', 'busy']) {
+  byId(id).addEventListener('input', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { if (features.length) render(features); });
+  });
+}
+loadTown(townId);

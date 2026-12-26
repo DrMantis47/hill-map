@@ -1,6 +1,11 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fromArrayBuffer } from 'geotiff';
-import town from '../town.config.js';
+import { towns } from '../town.config.js';
+
+const townId = process.argv[2] ?? 'longmont';
+const town = towns[townId];
+if (!town) throw new Error(`Unknown town: ${townId}. Choose ${Object.keys(towns).join(' or ')}.`);
+const prefix = townId === 'longmont' ? '' : `${townId}-`;
 
 const radians = (degrees) => degrees * Math.PI / 180;
 const earthRadius = 6371000;
@@ -138,8 +143,8 @@ function hasStop(coordinates, cells) {
 }
 
 async function main() {
-  const roads = await readOsm('roads-raw.json');
-  const stops = indexStops(await readOsm('stops-raw.json'));
+  const roads = await readOsm(`${prefix}roads-raw.json`);
+  const stops = indexStops(await readOsm(`${prefix}stops-raw.json`));
   console.log('Requesting USGS elevation data...');
   const elevation = await loadElevation();
   const features = [];
@@ -173,8 +178,8 @@ async function main() {
     }
   }
   await mkdir('public', { recursive: true });
-  await writeFile('public/roads.geojson', JSON.stringify({ type: 'FeatureCollection', features }));
-  console.log(`Wrote public/roads.geojson with ${features.length} road pieces.`);
+  await writeFile(`public/${town.data}`, JSON.stringify({ type: 'FeatureCollection', features }));
+  console.log(`Wrote public/${town.data} with ${features.length} road pieces.`);
 }
 
 main().catch((error) => {

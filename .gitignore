@@ -3,6 +3,7 @@ dist/
 .tools/
 roads-raw.json
 stops-raw.json
+*-raw.json
 .env
 .env.*
 !.env.example

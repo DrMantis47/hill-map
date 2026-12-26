@@ -133,7 +133,7 @@ Tell Codex what you see, or give it a screenshot. The fixes below are for Codex 
 
 ### What we’re building
 
-A web map of Longmont, Colorado, that highlights downhill stretches worth longboarding. A stretch is a chain of connected road that keeps going downhill. Everything else stays as faint gray lines. Not in this version: accounts, saved routes or search.
+A web map of Longmont and Loveland, Colorado, that highlights downhill stretches worth longboarding. A stretch is a chain of connected road that keeps going downhill. Everything else stays as faint gray lines. Not in this version: accounts, saved routes or search.
 
 ### Project values
 
@@ -257,3 +257,4 @@ Finish setup steps 1 to 4 in Part 1 first.
 7. Add stretches, filters, buttons and popups. **Done when** Longmont shows 40 to 55 stretches at the defaults. The count is at the top of the page.
 8. Apply the responsive layout. **Done when** on a phone, the filters are hidden until opened and nothing is cut off in portrait or landscape.
 9. Check three hills you know in person. **Done when** the map matches what you’d expect.
+10. Add Loveland, Colorado, as a second location. Provide a city selector that changes the map view and road data. Start in Longmont. Loveland uses the box south 40.36, west -105.17, north 40.46, east -105.04, centered at 40.40, -105.08 at zoom 13. Keep separate generated road files for each city.
