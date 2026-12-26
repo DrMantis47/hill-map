@@ -8,5 +8,5 @@
 - [x] 6. Build road data.
 - [x] 7. Add stretches, filters, buttons, and popups. Default filters find 49 stretches.
 - [x] 8. Apply responsive layout. Checked phone portrait, landscape and desktop sizes in Chrome.
-- [ ] 9. Check three hills in person.
-- [ ] 10. Add Loveland CO as a second location in the app. Allow users to select between supported cities. 
+- [x] 9. Check three hills in person. Owner confirmed Vivian Street, Longs Peak Avenue and North 119th Street look good.
+- [ ] 10. Add Loveland CO as a second location in the app. Allow users to select between supported cities.
