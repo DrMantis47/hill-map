@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tools/
+roads-raw.json
+stops-raw.json
+.env
+.env.*
+!.env.example
