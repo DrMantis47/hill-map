@@ -32,6 +32,22 @@ for (const button of buttons) {
 new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
 
 const byId = (id) => document.getElementById(id);
+const filterPanel = byId('filter-panel');
+const filterButton = byId('open-filters');
+
+function setFiltersOpen(open) {
+  filterPanel.classList.toggle('hidden', !open);
+  filterButton.setAttribute('aria-expanded', String(open));
+}
+
+filterButton.addEventListener('click', () => setFiltersOpen(true));
+byId('close-filters').addEventListener('click', () => {
+  setFiltersOpen(false);
+  filterButton.focus();
+});
+map.on('click', () => setFiltersOpen(false));
+window.matchMedia('(min-width: 768px) and (min-height: 501px)').addEventListener('change', () => setFiltersOpen(false));
+
 const roadLayer = L.layerGroup().addTo(map);
 const stretchLayer = L.layerGroup().addTo(map);
 const feet = (meters) => Math.round(meters * 3.28084).toLocaleString('en-US');
@@ -86,15 +102,16 @@ function render(features) {
     if (index >= 12) continue;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'min-h-11 rounded-lg bg-slate-800 px-3 py-2 text-left hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-amber-400';
+    button.className = 'min-h-11 shrink-0 rounded-lg bg-slate-800 px-3 py-1 text-left text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-amber-400';
     const title = document.createElement('span');
-    title.className = 'block font-semibold';
+    title.className = 'block text-sm leading-5 font-semibold';
     title.textContent = stretch.name;
     const details = document.createElement('span');
-    details.className = 'block text-sm text-slate-300';
+    details.className = 'block text-xs leading-4 text-slate-300 md:[@media(min-height:501px)]:text-sm';
     details.textContent = `${feet(stretch.length)} ft · ${stretch.grade.toFixed(1)}%`;
     button.append(title, details);
     button.addEventListener('click', () => {
+      setFiltersOpen(false);
       map.fitBounds(line.getBounds(), { padding: [30, 30], maxZoom: 17 });
       line.openPopup(line.getBounds().getCenter());
     });

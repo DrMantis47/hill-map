@@ -7,5 +7,5 @@
 - [x] 5. Add the map and backgrounds.
 - [x] 6. Build road data.
 - [x] 7. Add stretches, filters, buttons, and popups. Default filters find 49 stretches.
-- [ ] 8. Apply responsive layout.
+- [x] 8. Apply responsive layout. Checked phone portrait, landscape and desktop sizes in Chrome.
 - [ ] 9. Check three hills in person.

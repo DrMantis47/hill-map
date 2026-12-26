@@ -7,17 +7,18 @@
     <title>Longmont hills</title>
   </head>
   <body class="m-0">
-    <main class="flex h-dvh bg-slate-100">
-      <aside class="w-80 shrink-0 overflow-y-auto bg-slate-950 p-5 text-white">
-        <header>
-          <h1 class="text-2xl font-bold tracking-tight">Longmont hills</h1>
-          <p id="count" class="mt-1 text-sm text-slate-300" aria-live="polite">Loading stretches…</p>
+    <main class="relative flex h-dvh flex-col overflow-hidden bg-slate-100 md:[@media(min-height:501px)]:flex-row">
+      <aside class="contents text-white md:[@media(min-height:501px)]:block md:[@media(min-height:501px)]:w-80 md:[@media(min-height:501px)]:shrink-0 md:[@media(min-height:501px)]:overflow-y-auto md:[@media(min-height:501px)]:bg-slate-950 md:[@media(min-height:501px)]:p-5">
+        <header class="order-1 flex min-h-11 items-center justify-between gap-2 bg-slate-950 px-3 md:[@media(min-height:501px)]:block md:[@media(min-height:501px)]:min-h-0 md:[@media(min-height:501px)]:bg-transparent md:[@media(min-height:501px)]:px-0">
+          <h1 class="text-lg font-bold tracking-tight md:[@media(min-height:501px)]:text-2xl">Longmont hills</h1>
+          <p id="count" class="text-xs text-slate-300 md:[@media(min-height:501px)]:mt-1 md:[@media(min-height:501px)]:text-sm" aria-live="polite">Loading stretches…</p>
         </header>
-        <section class="mt-6">
-          <h2 class="text-lg font-semibold">Best stretches</h2>
-          <div id="best" class="mt-2 flex flex-col gap-2"></div>
+        <section class="order-2 min-w-0 bg-slate-950 px-3 pb-2 md:[@media(min-height:501px)]:mt-6 md:[@media(min-height:501px)]:bg-transparent md:[@media(min-height:501px)]:px-0 md:[@media(min-height:501px)]:pb-0">
+          <h2 class="sr-only md:[@media(min-height:501px)]:not-sr-only md:[@media(min-height:501px)]:text-lg md:[@media(min-height:501px)]:font-semibold">Best stretches</h2>
+          <div id="best" class="flex gap-2 overflow-x-auto [scrollbar-width:none] md:[@media(min-height:501px)]:mt-2 md:[@media(min-height:501px)]:flex-col md:[@media(min-height:501px)]:overflow-visible"></div>
         </section>
-        <section class="mt-6 border-t border-slate-700 pt-4">
+        <section id="filter-panel" class="absolute inset-x-0 bottom-11 z-[1001] hidden max-h-[50dvh] overflow-y-auto bg-slate-950 p-4 shadow-xl md:[@media(min-height:501px)]:static md:[@media(min-height:501px)]:mt-6 md:[@media(min-height:501px)]:block md:[@media(min-height:501px)]:max-h-none md:[@media(min-height:501px)]:border-t md:[@media(min-height:501px)]:border-slate-700 md:[@media(min-height:501px)]:bg-transparent md:[@media(min-height:501px)]:p-0 md:[@media(min-height:501px)]:pt-4 md:[@media(min-height:501px)]:shadow-none">
+          <button id="close-filters" type="button" class="float-right min-h-11 rounded-lg bg-slate-800 px-3 text-sm font-semibold md:[@media(min-height:501px)]:hidden">Close</button>
           <h2 class="text-lg font-semibold">Filters</h2>
           <label class="mt-3 block text-sm" for="length">Shortest stretch <output id="length-value"></output></label>
           <input id="length" class="min-h-11 w-full accent-amber-400" type="range" min="200" max="2000" step="100" value="500" />
@@ -25,7 +26,6 @@
           <input id="grade" class="min-h-11 w-full accent-amber-400" type="range" min="2" max="8" step="0.5" value="3" />
           <label class="flex min-h-11 items-center gap-3 text-sm"><input id="stop" type="checkbox" checked class="size-5 accent-amber-400" /> End at stops and lights</label>
           <label class="flex min-h-11 items-center gap-3 text-sm"><input id="busy" type="checkbox" checked class="size-5 accent-amber-400" /> Hide primary and secondary roads</label>
-        </section>
         <section class="mt-4 border-t border-slate-700 pt-4 text-sm">
           <h2 class="font-semibold">Average grade</h2>
           <p class="mt-2"><span class="text-yellow-300">●</span> Under 6%</p>
@@ -34,8 +34,13 @@
           <p class="mt-3 text-slate-300">○ Top of stretch</p>
         </section>
         <p class="mt-5 text-sm text-slate-300">Shows steepness only, not whether a road is safe or legal to ride. Stop signs in OpenStreetMap may be incomplete. Check in person.</p>
+        </section>
+        <div class="order-4 flex h-11 shrink-0 items-center justify-between gap-2 bg-slate-950 px-3 md:[@media(min-height:501px)]:hidden">
+          <button id="open-filters" type="button" aria-expanded="false" aria-controls="filter-panel" class="min-h-11 rounded-lg px-3 text-sm font-semibold text-amber-300">Filters</button>
+          <p class="whitespace-nowrap text-xs text-slate-300">Steepness only. Not a safety check.</p>
+        </div>
       </aside>
-      <section class="relative min-h-0 min-w-0 flex-1" aria-label="Longmont map">
+      <section class="relative order-3 min-h-0 min-w-0 flex-1 md:[@media(min-height:501px)]:order-none" aria-label="Longmont map">
         <div id="map" class="absolute inset-0"></div>
         <div class="absolute top-3 right-3 z-[1000] flex rounded-lg bg-white p-1 shadow-md" role="group" aria-label="Map background">
           <button type="button" data-basemap="street" aria-pressed="true" class="min-h-11 rounded-md px-3 text-sm font-semibold text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white">Street</button>
