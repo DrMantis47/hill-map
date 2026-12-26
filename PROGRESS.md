@@ -1,6 +1,6 @@
 # Progress
 
-- [ ] 1. Create project repository and enable GitHub Pages.
+- [x] 1. Create project repository and enable GitHub Pages.
 - [ ] 2. Set up Vite, Tailwind, and starter page.
 - [ ] 3. Add deployment workflow.
 - [ ] 4. Add Dependabot.
