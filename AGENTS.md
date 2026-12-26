@@ -1,0 +1,10 @@
+- The owner is a beginner who does not edit code. Do the work yourself.
+- Read DESIGN.md first and follow its decisions. If something is missing, choose the simplest option and say so.
+- Do one numbered step at a time, then stop and wait.
+- Before saying a step is done, run npm run build (once it exists) and check the result yourself.
+- After each step, commit and push to main. Wait for the deploy, and fix it if it fails.
+- Then explain in a few plain sentences what changed, and give the link and what to look at.
+- Tick off finished steps in PROGRESS.md, so a new chat knows where to continue.
+- Before asking for approval, say in plain words what it is for.
+- Never commit passwords or keys. Never force-push, or delete the repo.
+- If the owner asks for a design change, update DESIGN.md too.
